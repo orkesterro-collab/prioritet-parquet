@@ -12,8 +12,8 @@ ORIGIN = "https://panel.floorstock.by"
 ROOTS = ("/panel.floorstock.by/", "/www/panel.floorstock.by/")
 NAME = "index.html"
 SOURCE = Path(".github/panel-demo") / NAME
-PLACEHOLDER = "291c70aab6728ef2644e8ed0447f6b402ba81baabfc2b38910d22dc23295fb40"
-RELEASE = "d884b8cee65d5e43e97cc25acf7d65e5d10ac654a9f740facb977bd368a9c9c7"
+PREVIOUS_RELEASE = "d884b8cee65d5e43e97cc25acf7d65e5d10ac654a9f740facb977bd368a9c9c7"
+RELEASE = "c3315fd33b5cc425f215c29920a9baaa37c9e94863006f7501914e4b6c1f429d"
 
 
 def require(condition, reason):
@@ -40,8 +40,8 @@ def publish():
     if initial == page:
         print("Verified existing release at " + ORIGIN)
         return
-    require(sha256(initial).hexdigest() == PLACEHOLDER, "A different site already exists")
-    require(ftps.public_bytes(ORIGIN, NAME, len(initial)) == initial, "Index differs from placeholder")
+    require(sha256(initial).hexdigest() == PREVIOUS_RELEASE, "A different site already exists")
+    require(ftps.public_bytes(ORIGIN, NAME, len(initial)) == initial, "Index differs from previous release")
     with ftps.connect(ftps.trusted_ftps_context()) as ftp:
         for root in ROOTS:
             try:
@@ -49,7 +49,7 @@ def publish():
             except ftplib.error_perm:
                 continue
             require(ftp.pwd().rstrip("/") == root.rstrip("/"), "Unexpected FTPS folder")
-            require(read_remote(ftp, NAME, len(initial)) == initial, "FTPS index differs from HTTPS placeholder")
+            require(read_remote(ftp, NAME, len(initial)) == initial, "FTPS index differs from previous HTTPS release")
             break
         else:
             raise ftps.DeployError("No existing panel.floorstock.by folder available")
