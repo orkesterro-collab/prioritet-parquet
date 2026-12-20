@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Флорсток · Продажи и мотивация · Демо</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
@@ -53,12 +53,68 @@ nav{gap:3px}.navbtn{padding:10px 11px}header{gap:12px}#profile{display:flex;alig
 @media(max-width:400px){.navbtn{font-size:9.5px}.page-incentive h1{font-size:19px}.page-plans h1{font-size:20px}.sales-val{font-size:28px}.goal-label{font-size:11px;gap:4px}.ranking{padding:11px}.rank-id{gap:6px;font-size:13px}.ranking .rf{font-size:13px}.rank-sort .filter select{font-size:11px}.ranking .rd{font-size:11px}.two-col label{font-size:11px}}
 @media(max-width:365px){.ranking .brand-mark,.navbtn:nth-child(5) svg.foo,.rank-sort .filter svg:first-child,.top>.filter svg:first-child,.comp-card .brand-mark{display:none}.top>.filter select,.rank-sort .filter select{padding-left:8px}.seg button{font-size:11px}.page-incentive h1{font-size:17px}.page-plans h1{font-size:19px}.ranking .rf{font-size:12px}.ranking .smallplan{font-size:10px}.ranking .rd .mobile-only{display:none}.sales-more .mini .num{font-size:15px}.goal-label{font-size:10px}.name-total,.volume{font-size:12px}.sales-val{font-size:25px}.sales-val span{font-size:13px}.navbtn{font-size:8.6px}.ranking .rf{max-width:139px}.ranking .rd{max-width:119px}}
 
+/* FM orders */
+.page-sync .action{background:white;text-decoration:none}
+.page-sync .action:hover,.fm-tools button:hover{border-color:#b9b4a7}
+.fm-tools,.fm-head,.fm-end{flex-wrap:wrap}
+.fm-tools{margin-top:16px;border-top:1px solid var(--stroke);padding-top:14px}
+.fm-tools .action{font-size:13px;padding:10px 14px}
+.fm-tools .filter{background:var(--cream)}
+.fm-card,.fm-error{overflow-wrap:anywhere}
+.fm-head .badge{flex:none}
+.fm-warehouse{margin-top:18px}
+.fm-warehouse h3{padding:9px 13px;background:var(--cream);border-radius:11px;font-size:14px}
+.fm-warehouse svg{height:17px;width:17px}
+.fm-warehouse .line{padding-inline:13px;font-size:14px}
+.fm-qty{max-width:38%;text-align:right}
+.fm-end .action{margin-left:auto}
+.fm-error{color:var(--bad);margin-top:14px;font-size:14px}
+.fm-notes summary{font-weight:700;font-size:14px}
+.fm-notes[open]>summary{margin-bottom:var(--gap)}
+.fm-notes>.grid>.stack>.card{background:var(--cream)}
+.fm-empty{padding-block:36px;text-align:center}
+.fm-empty .spot{margin:0 auto 12px;width:44px;height:44px}
+.fm-empty p{margin:6px auto 0;max-width:430px}
+@media(min-width:751px) and (max-width:1190px){
+ header .logo span:last-child{display:none}
+ .navbtn{font-size:12px;padding:11px 8px;white-space:nowrap}
+}
+@media(min-width:751px) and (max-width:1020px){
+ .navbtn svg{display:none}
+ .navbtn{padding-inline:6px}
+}
+@media(min-width:751px) and (max-width:850px){
+ .navbtn{font-size:11.5px;padding-inline:4px}
+ header,.tools{gap:5px}
+}
+@media(max-width:750px){
+ nav{gap:1px}
+ nav .navbtn{flex:1 1 auto;padding:7px 1px;white-space:nowrap;letter-spacing:-.3px}
+ .page-sync{align-items:center}
+ .fm-tools .filter{height:40px}
+ .fm-tools .action{padding:10px;font-size:12px;min-height:40px}
+ .fm-warehouse .line{padding-inline:3px;font-size:13px}
+ .fm-warehouse h3{font-size:13px}
+ .fm-head{align-items:flex-start}
+ .fm-end .action{width:100%}
+ .fm-end small{display:none}
+}
+@media(max-width:430px){
+ .fm-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .fm-tools .sub{grid-column:1/-1;grid-row:2}
+ .fm-tools .filter svg:first-child{display:none}
+ .fm-tools .filter select{padding-left:10px}
+ .fm-tools .action{padding-inline:8px}
+ nav .navbtn{font-size:9.5px}
+}
+@media(max-width:359px){nav .navbtn{font-size:8.6px}}
+
 </style>
 </head>
 <body>
 <div class="bar"><header><button class="logo" data-page="home" aria-label="Продажи FM"><span class="mark">FM</span><span>Управление</span></button><nav aria-label="Разделы"></nav><div class="inline tools"><button class="badge pending" data-do="info" aria-label="О демо">Демо</button><button id="profile" data-do="roles" aria-label="Профиль и демо-режим"></button></div></header></div>
 <main id="main"></main>
-<footer><span>Тестовые данные · 19 декабря 2026 · Минск</span><button class="link" data-do="info">Как устроена панель?</button></footer>
+<footer><span>Тестовые данные · Время по Минску</span><button class="link" data-do="info">Как устроена панель?</button></footer>
 <dialog id="sheet" aria-labelledby="modalTitle"></dialog><div class="notice" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -146,7 +202,7 @@ function salesReport(ledger, month, yearView = false, shopId = '') {
 const $=s=>document.querySelector(s), ic=(k,cl='')=>`<svg class="${cl}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]||''}</svg>`;
 const esc=a=>String(a).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const pages={home:['Продажи','ChartNoAxesCombined','Продажи'],plans:['Планы','ClipboardCheck','Планы брендов'],incentive:['Мотивация','UserRoundCheck','Мотивация'],visits:['Визиты','Activity','Посещения'],lessons:['Обучение','GraduationCap','Обучение'],access:['Доступ','UsersRound','Доступ сотрудников'],sync:['Обмен','Network','Связь с 1С']};
+const pages={home:['Продажи','ChartNoAxesCombined','Продажи'],plans:['Планы','ClipboardCheck','Планы брендов'],incentive:['Мотивация','UserRoundCheck','Мотивация'],visits:['Визиты','Activity','Посещения'],lessons:['Обучение','GraduationCap','Обучение'],access:['Доступ','UsersRound','Доступ сотрудников'],sync:['Заказы FM','Truck','Заказы FM']};
 
 const periods={'2026-12':'1–19 дек. 2026','2026-11':'Ноябрь 2026','2026-10':'Октябрь 2026'},monthEndDay={'2026-12':19,'2026-11':30,'2026-10':31};
 
@@ -221,7 +277,7 @@ for(const [period,last] of Object.entries(monthEndDay)){
 }
 sessions.sort((a,b)=>b.at.localeCompare(a.at));
 
-// Only deterministic sample records are in this offline demo. Real scope must come from the API.
+// Sales and staff use sample records. Real scope must come from the API.
 const peopleFM={irina:'Ирина Соколова',roman:'Роман Белов',olga:'Ольга Волкова',anton:'Антон Громов'};
 const teamDefault={berry:'irina',alpine:'roman',spc:'irina',ever:'olga',prio:'olga',union:'anton'};
 let team={...teamDefault}, viewer='director', group='brand', sortBy='sales', goalState='all';
@@ -539,7 +595,7 @@ function calculatePoints(form){
 function demoRoles(){
  showModal('Режим просмотра',`<p class="help">Демо на вымышленных данных. Выберите, чью панель показать. Переключение ролей здесь открыто для проверки.</p>
  <div class="list">${Object.entries({director:'Руководитель',...peopleFM}).map(([id,name])=>{
- const subtitle=id==='director'?'Все бренды и назначение менеджеров':director()||viewer===id?Object.keys(brands).filter(b=>team[b]===id).map(b=>brands[b]).join(' · ')||'Нет брендов':'Менеджер брендов';
+ const subtitle=id==='director'?'Все бренды, заказы FM и назначение менеджеров':director()||viewer===id?Object.keys(brands).filter(b=>team[b]===id).map(b=>brands[b]).join(' · ')||'Нет брендов':'Менеджер брендов';
  return `<button class="rowbtn" data-do="viewer" data-val="${id}">${spot(id==='director'?'Building2':'UserRound')}<span class="grow"><strong>${name}</strong><small>${subtitle}</small></span>${viewer===id?ic('Check'):chev}</button>`}).join('')}</div>
  <button class="action secondary block" data-do="info">${ic('Info')} О демонстрации</button>`)
 }
@@ -547,7 +603,7 @@ function teamPanel(){
  return `<section class="card"><div class="row"><h2>Менеджеры брендов</h2>${tag('4 менеджера','blue')}</div>
  <p class="note pad">Один бренд закреплён за одним менеджером. Менеджер может вести несколько брендов.</p>
  <div class="list">${brandKeys().map(k=>`<button class="rowbtn" data-do="owner" data-val="${k}">${logoFor(k)}<span class="grow"><strong>${brands[k]}</strong><small>${peopleFM[team[k]]}</small></span>${chev}</button>`).join('')}</div></section>
- <button class="card reward-link" data-page="sync">${spot('Network')}<strong class="grow">Обмен с 1С</strong>${chev}</button>`
+ <button class="card reward-link" data-page="sync">${spot('Network')}<strong class="grow">Заказы FM</strong>${chev}</button>`
 }
 function editOwner(b){
  if(!director()||!owns(b))return;
@@ -707,7 +763,136 @@ const mechanics={
  order:['Отправка заказа','Truck','При отправке заказа бот группирует позиции по складам.','Перед подтверждением сервер заново проверяет магазин, права, остаток, цену и кратность упаковки. Фиксируем номер операции и полученный номер 1С. При потере ответа сначала сверяем результат.','Как выглядит запрос и ответ? Один документ на корзину или по документу на склад? Поддерживает ли 1С внешний номер для защиты от дублирования?'],
  company:['Ссылка на данные компании','Building2','Бот может запросить ссылку на сведения о компании. Содержание и доступность таких ссылок ещё нужно проверить.','Раздел документов можно связать с карточкой партнёра после проверки прав и срока жизни ссылки.','Как 1С определяет компанию, кто может открыть ссылку и когда она перестаёт действовать? Есть ли персональные или закрытые сведения?']
 };
+// Test orders are separate from synthetic sales documents.
+const fm=(()=>{
+ const stages={
+  new:['Новые','Новый','pending','accepted','Принять заказ'],
+  accepted:['Принятые','Принят','blue','ready','Отметить готовым'],
+  ready:['Готовые','Готов','green'],
+  cancelled:['Отменённые','Отменён','red']
+ };
+ const stamp=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',dateStyle:'short',timeStyle:'short'});
+ const clock=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Minsk',timeStyle:'medium'});
+ const qty=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:10});
+ const active=()=>page==='sync'&&director()&&$('#fm-orders');
+ let orders=[],filterBy='all',busy=false;
+ function valid(o){
+  return o&&typeof o.id==='string'&&o.id&&typeof o.shop==='string'&&typeof o.createdAt==='string'&&
+   Number.isFinite(Date.parse(o.createdAt))&&typeof o.status==='string'&&Object.hasOwn(stages,o.status)&&
+   Array.isArray(o.items)&&o.items.length&&o.items.every(i=>i&&Number.isFinite(i.qty)&&i.qty>0&&
+    ['sku','name','warehouse','unit'].every(k=>typeof i[k]==='string'));
+ }
+ function card(o,index){
+  const [,label,color,next,action]=stages[o.status],groups=new Map();
+  for(const item of o.items){
+   if(!groups.has(item.warehouse))groups.set(item.warehouse,[]);
+   groups.get(item.warehouse).push(item);
+  }
+  return `<article class="card fm-card">
+   <div class="row fm-head"><div class="grow"><h2>${esc(o.shop)}</h2>
+   <small>${esc(o.id)} · ${stamp.format(new Date(o.createdAt))}</small></div>${tag(label,color)}</div>
+   ${Array.from(groups,([place,items])=>`<section class="fm-warehouse">
+    <h3 class="inline">${ic('Package')}${esc(place)}</h3>
+    <div class="list">${items.map(item=>`<div class="line"><div class="grow">${esc(item.name)}
+    <small>Артикул ${esc(item.sku)}</small></div><strong class="fm-qty">${qty.format(item.qty)} ${esc(item.unit)}</strong></div>`).join('')}</div>
+   </section>`).join('')}
+   ${next?`<div class="row footline fm-end"><small>Статус изменится и в кабинете FM</small>
+    <button class="action ${next==='accepted'?'yellow':''}" data-fm-order="${index}">${ic(next==='accepted'?'Check':'CheckCheck')}${action}</button></div>`:''}
+  </article>`;
+ }
+ function draw(){
+  const labels={all:'Все статусы'};
+  for(const [key,[label]] of Object.entries(stages))labels[key]=label;
+  for(const key of Object.keys(labels)){
+   const count=key==='all'?orders.length:orders.filter(o=>o.status===key).length;
+   labels[key]+=' · '+count;
+  }
+  $('#fm-filter').innerHTML=opts(labels,filterBy);
+  const html=orders.map((o,i)=>filterBy==='all'||filterBy===o.status?card(o,i):'').join('');
+  $('#fm-orders').innerHTML=html||`<div class="card fm-empty">${spot('Truck')}${orders.length?
+   '<h2>Нет заказов с этим статусом</h2><button class="pill pad" data-fm-all>Показать все</button>':
+   '<h2>Пока нет заказов</h2><p class="sub">Отправьте тестовый заказ из корзины FM в этом браузере и вернитесь к списку.</p>'}</div>`;
+ }
+ async function request(body={action:'list'}){
+  if(!active()||busy)return;
+  busy=true;
+  const change=body.action==='advance',controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  $('#fm-time').textContent=change?'Сохраняем статус…':'Загружаем заказы…';
+  $('#fm-error').hidden=true;
+  $('#fm-orders').setAttribute('aria-busy','true');
+  document.querySelectorAll('#fm-queue button,#fm-filter').forEach(el=>el.disabled=true);
+  let error=change?'Не удалось подтвердить смену статуса.':'Не удалось загрузить заказы.';
+  try{
+   const response=await fetch('/fm-exchange-v1.php',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body),signal:controller.signal,redirect:'error'});
+   const data=await response.json();
+   if(!active())return;
+   if(!response.ok||data?.ok!==true||data.oneCEnabled!==false||!Array.isArray(data.orders)||!data.orders.every(valid)){
+    if(data?.ok===false&&typeof data.error==='string'&&data.error)error=data.error.slice(0,240);
+    throw new Error();
+   }
+   orders=data.orders;
+   draw();
+   $('#fm-time').textContent='Обновлено в '+clock.format(new Date());
+   if(change)tell(body.status==='accepted'?'Заказ принят':'Заказ готов');
+  }catch{
+   if(!active())return;
+   $('#fm-time').textContent=orders.length?'Показаны прежние данные':'Список недоступен';
+   $('#fm-error').textContent=error+' Обновите список.';
+   $('#fm-error').hidden=false;
+   $('#fm-orders').querySelectorAll('button').forEach(el=>el.disabled=true);
+  }finally{
+   clearTimeout(timeout);
+   busy=false;
+   if(active()){
+    $('#fm-refresh').disabled=false;
+    $('#fm-filter').disabled=!orders.length||!$('#fm-error').hidden;
+    $('#fm-orders').setAttribute('aria-busy','false');
+   }
+  }
+ }
+ function onRender(){
+  const sync=page==='sync'&&director();
+  if(sync!==(location.hash==='#sync'))history.replaceState(null,'',sync?'#sync':location.pathname+location.search);
+  if(!sync){orders=[];filterBy='all';return}
+  $('#fm-filter').onchange=e=>{if(active()&&!busy){filterBy=e.target.value;draw()}};
+  $('#fm-queue').onclick=e=>{
+   const button=e.target.closest('button');
+   if(!button||button.disabled||!active()||busy)return;
+   if(button.id==='fm-refresh')return request();
+   if(button.hasAttribute('data-fm-all')){filterBy='all';draw();return}
+   const order=orders[button.dataset.fmOrder];
+   if(!order)return;
+   const next=stages[order.status][3];
+   if(next)request({action:'advance',id:order.id,status:next});
+  };
+  request();
+ }
+ window.addEventListener('focus',()=>request());
+ window.addEventListener('pageshow',event=>{if(event.persisted)request()});
+ return {onRender,link:`<a class="action secondary" href="https://fm.floorstock.by/#orders">${ic('ArrowLeft')} В кабинет FM</a>`};
+})();
+
 function exchange(){
+ return `<div class="stack" id="fm-queue">
+  <section class="card">
+   <h2>Тестовые заказы</h2>
+   <p class="sub">Здесь видны только заказы, отправленные из FM в этом браузере. Заказы из демо не передаются в 1С или Telegram.</p>
+   <div class="row fm-tools">
+    <label class="filter">${ic('Filter')}<select id="fm-filter" aria-label="Статус заказа" disabled><option>Все статусы</option></select>${ic('ChevronDown','tail')}</label>
+    <span class="sub end" id="fm-time" role="status">Загружаем заказы…</span>
+    <button class="action secondary" id="fm-refresh" disabled>${ic('RefreshCw')}Обновить</button>
+   </div>
+   <p class="fm-error" id="fm-error" role="alert" hidden></p>
+  </section>
+  <div class="stack" id="fm-orders" aria-busy="true"></div>
+  <details class="card fm-notes"><summary>Как устроен обмен и что понадобится от 1С</summary>${exchangeInfo()}</details>
+ </div>`;
+}
+
+
+function exchangeInfo(){
  return `<div class="grid"><div class="stack"><section class="card"><div class="row"><h2>Функции бота</h2>${tag('Пример','blue')}</div><p class="note pad">Откройте функцию, чтобы посмотреть, как она может работать в FM.</p><div class="list">
  ${Object.entries(mechanics).map(([k,a])=>`<button class="rowbtn" data-do="operation" data-val="${k}">${spot(a[1])}<div class="grow"><strong>${a[0]}</strong><small>Подробнее</small></div>${chev}</button>`).join('')}</div></section>
  <section class="card"><h2>Что потребуется от 1С</h2><div class="list">
@@ -715,12 +900,12 @@ function exchange(){
  ${infoItem('Торговые документы','Заказы, отгрузки и возвраты с номерами, датами, товарными строками и связями между документами. Планы по брендам и магазинам.')}
  ${infoItem('Статусы и ограничения','Оплата, резервы, доступное количество, заказные позиции, защита проектов и загрузка склада.')}</div>
  <p class="help pad">Наличие этих данных в ответах бота нужно проверить. Для части отчётов может потребоваться новая выгрузка УТ.</p></section></div>
- <aside class="stack"><section class="card"><div class="row"><h2>Работа демо</h2>${tag('Без сети','pending')}</div><div class="list">${pair('Данные','Пример')}${pair('Рабочая 1С','Отключена')}${pair('Бот','Отключён')}${pair('Отправка заказов','Закрыта')}</div></section>
+ <aside class="stack"><section class="card"><div class="row"><h2>Работа демо</h2>${tag('Тестовый обмен','pending')}</div><div class="list">${pair('Заказы FM','Из этого браузера')}${pair('Рабочая 1С','Отключена')}${pair('Бот','Отключён')}${pair('Передача в 1С','Отключена')}</div></section>
  <section class="card"><div class="inline">${spot('Network')}<h2>Схема размещения</h2></div><div class="list">
- ${infoItem('fm.floorstock.by','В кабинете партнёры смогут проверять остатки, оформлять заказы и проходить обучение.')}
- ${infoItem('panel.floorstock.by','Панель сотрудников Флорстока. Здесь можно посмотреть отчёты, настроить доступ и назначить обучение.')}
+ ${infoItem('fm.floorstock.by','В кабинете партнёра можно оформить тестовый заказ и проверить его статус.')}
+ ${infoItem('panel.floorstock.by','Панель сотрудников Флорстока. Руководитель видит тестовые заказы FM, принимает их и отмечает готовность.')}
  ${infoItem('1С и Telegram','Планируется прямой обмен FM с 1С. Бот продолжит работать отдельно.')}</div>
- <p class="help pad">Пока открыта демонстрационная версия. Изменения действуют до перезагрузки страницы.</p></section></aside></div>`
+ <p class="help pad">Статусы тестовых заказов доступны в обоих кабинетах. Продажи и планы в демо считаются отдельно.</p></section></aside></div>`
 }
 function operation(k){
  const [title,i,known,goal,questions]=mechanics[k];
@@ -738,14 +923,15 @@ function policy(){
 function render(){
  const html={home,plans:planPage,visits:visitPage,access:accessPage,lessons:lessonPage,sync:exchange,incentive:incentiveView};
  if(!director()&&['access','sync'].includes(page))page='home';
- const nav=Object.entries(pages).filter(([id])=>id!=='sync'&&(director()||id!=='access'));
+ const nav=Object.entries(pages).filter(([id])=>director()||!['access','sync'].includes(id));
  $('nav').innerHTML=nav.map(([id,a])=>`<button class="navbtn ${page===id?'chosen':''}" data-page="${id}" ${page===id?'aria-current="page"':''}>${ic(a[1])}${a[0]}</button>`).join('');
  const title=director()?'Руководитель':peopleFM[viewer].split(' ')[0]+' '+peopleFM[viewer].split(' ')[1][0]+'.';
  $('#profile').innerHTML=`<span class="avatar">${ic('UserRound')}</span>${title}${ic('ChevronDown')}`;
- const header=['home','plans','incentive'].includes(page)?periodControl():page==='sync'?'<span class="status">Демо без подключения</span>':controls();
+ const header=['home','plans','incentive'].includes(page)?periodControl():page==='sync'?fm.link:controls();
  const active=page==='home'?selectionNote():'';
  const own=director()?'':`<div class="own">Мои бренды · ${brandKeys().map(k=>brands[k]).join(' · ')||'Нет назначений'}</div>`;
  $('#main').innerHTML=`<div class="top row page-${page}"><h1>${pages[page][2]}</h1>${header}</div>${own}${active}${html[page]()}`;
+ fm.onRender();
 }
 function selectStore(id){
  if(id&&!scopedStores().some(s=>s.id===id))return;
@@ -768,12 +954,12 @@ function resetDemo(){
  seed();team={...teamDefault};plans.splice(0,plans.length,...seedPlans.map(p=>({...p})));month='2026-12';setViewer('director');tell('Демо восстановлено')
 }
 function info(){
- showModal('Демонстрация FM',`<p class="help">Все данные вымышлены. Изменения действуют до перезагрузки страницы. Нет подключения к рабочей 1С или начисления премий.</p>
+ showModal('Демонстрация FM',`<p class="help">Изменения планов, доступа и обучения действуют до перезагрузки страницы. Тестовые заказы FM и их статусы сохраняются отдельно для этого браузера. Отправка в 1С и Telegram отключена. Премии не начисляются.</p>
  <div class="list">${infoItem('Продажи','Нажмите бренд, чтобы увидеть магазины. Нажмите магазин в разрезе брендов, чтобы открыть документы.')}
  ${infoItem('Планы','Одна строка на бренд в магазине за месяц. Руководитель может изменить сумму и добавить комментарий. Общего плана магазина нет.')}
  ${infoItem('Мотивация','Проверьте примеры расчёта личных баллов продавца и премии менеджера.')}
  ${infoItem('Роли','Руководитель видит все бренды. Менеджер видит только закреплённые за ним. Демо позволяет сменить роль. Для реальных данных понадобится серверная проверка прав.')}</div>
- <button class="action yellow block" data-do="roles">Изменить роль</button>${director()?'<button class="action secondary block" data-page="sync">Обмен с 1С</button><button class="action secondary block" data-do="reset">Вернуть исходный пример</button>':''}`)
+ <button class="action yellow block" data-do="roles">Изменить роль</button>${director()?'<button class="action secondary block" data-page="sync">Заказы FM</button><button class="action secondary block" data-do="reset">Сбросить демо без изменения заказов FM</button>':''}`)
 }
 document.addEventListener('input',e=>{
  const t=e.target;
@@ -878,6 +1064,13 @@ document.addEventListener('click',e=>{
 });
 $('#sheet').addEventListener('click',e=>{
  if(e.target===$('#sheet')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()}
+});
+if(location.hash==='#sync'&&director())page='sync';
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#sync'){
+  if(director())go('sync');
+  else fm.onRender();
+ }else if(page==='sync')go('home');
 });
 render();
 </script>

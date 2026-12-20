@@ -6,6 +6,8 @@ on:
       - .github/workflows/deploy-panel-demo.yml
       - .github/scripts/publish_panel_demo.py
       - .github/panel-demo/index.html
+      - .github/panel-demo/fm-exchange-v1.php
+      - .github/panel-demo/test_api.py
 
 permissions:
   contents: read
@@ -20,16 +22,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - name: Read the static demo and the publisher
+      - name: Read the panel demo, API tests and publisher
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             .github/panel-demo/index.html
+            .github/panel-demo/fm-exchange-v1.php
+            .github/panel-demo/test_api.py
             .github/scripts/fm_deploy_ftps.py
             .github/scripts/publish_panel_demo.py
-      - name: Publish only the verified panel homepage via FTPS
+      - name: Validate PHP and exercise the demo API on loopback
+        run: |
+          php -l .github/panel-demo/fm-exchange-v1.php
+          python3 .github/panel-demo/test_api.py
+      - name: Publish only the verified panel API and homepage via FTPS
         env:
           FTP_USERNAME: chatgpt
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
