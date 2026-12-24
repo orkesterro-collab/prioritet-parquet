@@ -793,7 +793,7 @@ html,body{min-height:100%;width:100%;visibility:visible!important;opacity:1!impo
     <div class="kicker">Характеристики коллекции</div>
     <h2 id="spec-heading">Продуман до миллиметра.</h2>
   </div>
-  <div class="spec-passport" aria-label="Характеристики натурального шпона, SPC-основы и итоговой толщины пола">
+  <div class="spec-passport" aria-label="Характеристики покрытия и способы укладки">
     <section class="spec-passport-part" aria-labelledby="spec-natural-title">
       <div class="spec-passport-title"><h3 id="spec-natural-title">Натуральное дерево</h3><span>Поверхность</span></div>
       <dl class="spec-passport-rows">
@@ -821,6 +821,7 @@ html,body{min-height:100%;width:100%;visibility:visible!important;opacity:1!impo
       <div class="spec-passport-foot-row"><span>Формат</span><strong>600 × 125 × 5,5 мм</strong></div>
       <div class="spec-passport-foot-row"><span>На подложке</span><strong>≈ 7 мм · EVA 1,5 мм</strong></div>
       <div class="spec-passport-foot-row"><span>На клею</span><strong>≈ 6,5 мм · клей ≈ 1 мм</strong></div>
+      <div class="spec-passport-foot-row"><span>Тёплый пол</span><strong>До 45 °C</strong></div>
     </div>
   </div>
 </div><div class="wrap layouts"><div class="layout"><img src="assets/layout-english.svg" alt="Английская ёлка"><span>Английская ёлка</span></div><div class="layout"><img src="assets/layout-double.svg" alt="Двойная ёлка"><span>Двойная ёлка</span></div><div class="layout"><img src="assets/layout-deck.svg" alt="Палубная укладка"><span>Палуба</span></div></div><div class="wrap layouts-action"><a class="btn layouts-interior-btn" href="layouts.html">Выбрать рисунок укладки</a></div></section>
@@ -891,7 +892,7 @@ html,body{min-height:100%;width:100%;visibility:visible!important;opacity:1!impo
 const products=[
 ["ECO 30-1","Дуб Безупречный","Дуб","Гладкая","#777777"],["ECO 30-2","Дуб Редкий","Дуб","Гладкая","#777777"],["ECO 30-3","Дуб Статусный","Дуб","Брашированная","#777777"],["ECO 30-4","Дуб Престижный","Дуб","Брашированная","#777777"],["ECO 30-5","Дуб Элегантный","Дуб","Брашированная","#777777"],["ECO 30-6","Дуб Винтажный","Дуб","Брашированная","#777777"],["ECO 30-7","Дуб Благородный","Дуб","Брашированная","#777777"],["ECO 30-8","Дуб Монолитный","Дуб","Брашированная","#777777"],["ECO 30-9","Орех Натуральный","Орех","Гладкая","#777777"],["ECO 30-10","Дуб Изящный","Дуб","Брашированная","#777777"]];
 const fallbackPrices=Object.fromEntries(products.map(p=>[p[0],{regular:p[0]==="ECO 30-8"?186:189,sale:null,active:false}]));
-const fallbackFaq=[["Как укладывается Приоритет Паркет?","Доступны два способа: плавающая укладка на подложку Alpine Floor Silver Foil Blue EVA 1,5 мм или клеевая укладка на Alpine Floor Ridge. При плавающей укладке общая конструктивная высота получается около 7 мм; при клеевой — около 6,5 мм."],["Это натуральное дерево или имитация?","Верхний слой — строганый натуральный шпон. Рисунок не напечатан, поэтому каждая доска имеет природный рисунок."],["Подходит ли Приоритет Паркет для тёплого пола?","Да. По материалам коллекции покрытие рассчитано на циклы нагрева и остывания."],["Можно ли уложить пол без порогов?","В технических характеристиках указана возможность беспороговой укладки площадью до 200 м²."],["Какая толщина покрытия и шпона?","Общая толщина — 5,5 мм, натурального шпона — 0,6 мм."]];
+const fallbackFaq=[["Как укладывается Приоритет Паркет?","Доступны два способа: плавающая укладка на подложку Alpine Floor Silver Foil Blue EVA 1,5 мм или клеевая укладка на Alpine Floor Ridge. При плавающей укладке общая конструктивная высота получается около 7 мм; при клеевой — около 6,5 мм."],["Это натуральное дерево или имитация?","Верхний слой — строганый натуральный шпон. Рисунок не напечатан, поэтому каждая доска имеет природный рисунок."],["Подходит ли Приоритет Паркет для тёплого пола?","Да. «Приоритет Паркет» можно укладывать на тёплый пол с нагревом до 45 °C. Отключите подогрев минимум за 24 часа до монтажа. После укладки повышайте температуру постепенно. При клеевой укладке дождитесь отверждения клея."],["Можно ли уложить пол без порогов?","Да, покрытие можно укладывать без порогов на площади до 200 м². Если помещение сложной формы или тёплый пол разделён на зоны с разными режимами нагрева, рекомендуем приклеить планки к основанию."],["Какая толщина покрытия и шпона?","Общая толщина — 5,5 мм, натурального шпона — 0,6 мм."]];
 let prices={...fallbackPrices};
 function money(n){return Number(n).toLocaleString("ru-RU")+" BYN";}
 function positivePrice(value) {
